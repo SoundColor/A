@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Titanic: Centro Interactivo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="top-nav">
+      <h1>Titanic: Centro Interactivo</h1>
+      <div class="nav-actions">
+        <button id="toggleTheme" type="button" aria-label="Cambiar tema">Cambiar tema</button>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <h2>Historia, datos y exploración visual del RMS Titanic</h2>
+      <p>
+        Una experiencia web más completa: 10 ventanas superiores con detalle ampliado,
+        cronología filtrable, estadísticas y una galería de protagonistas.
+      </p>
+      <a href="#ventanas" class="cta">Ir a las 10 ventanas</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="ventanas" class="panel-section">
+      <h3>10 ventanas superiores de información</h3>
+      <p class="section-help">Haz clic en cualquier ventana para abrir su panel detallado.</p>
+      <div class="top-windows" id="topWindows"></div>
+    </section>
+
+    <section id="cronologia" class="timeline-section">
+      <div class="section-head">
+        <h3>Cronología interactiva</h3>
+        <label for="timelineFilter">Filtrar:</label>
+        <select id="timelineFilter">
+          <option value="all">Todo</option>
+          <option value="build">Construcción</option>
+          <option value="voyage">Viaje</option>
+          <option value="disaster">Colisión y hundimiento</option>
+          <option value="legacy">Legado</option>
+        </select>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <section class="stats-section">
+      <h3>Supervivencia aproximada por clase</h3>
+      <div class="bars">
+        <div class="bar"><span>1ª Clase</span><div><i style="--value:62%"></i></div></div>
+        <div class="bar"><span>2ª Clase</span><div><i style="--value:42%"></i></div></div>
+        <div class="bar"><span>3ª Clase</span><div><i style="--value:25%"></i></div></div>
+        <div class="bar"><span>Tripulación</span><div><i style="--value:24%"></i></div></div>
+      </div>
+    </section>
+
+    <section class="cards-section">
+      <h3>Personajes clave</h3>
+      <div class="cards" id="cards"></div>
+    </section>
+  </main>
+
+  <div id="infoModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <button id="closeModal" class="close" type="button" aria-label="Cerrar">×</button>
+      <h4 id="modalTitle"></h4>
+      <p id="modalBody"></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>Proyecto web del Titanic · Diseño responsive · Interacciones funcionales</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
