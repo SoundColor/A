@@ -1,0 +1,267 @@
+:root {
+  --bg: #06101f;
+  --bg-soft: #0f1f39;
+  --text: #ebf3ff;
+  --accent: #4eb8ff;
+  --muted: #adc5df;
+  --card: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.12);
+}
+
+body.light {
+  --bg: #eff6ff;
+  --bg-soft: #dce9fb;
+  --text: #122a45;
+  --accent: #005f99;
+  --muted: #335778;
+  --card: rgba(0, 70, 130, 0.08);
+  --border: rgba(0, 70, 130, 0.2);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--text);
+  background: linear-gradient(165deg, var(--bg), #01050d);
+}
+
+.hero {
+  min-height: 52vh;
+  padding: 1.2rem 2rem 3rem;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.75)),
+    radial-gradient(circle at 18% 20%, #2c5b8b, transparent 34%),
+    radial-gradient(circle at 82% -5%, #15385c, transparent 45%);
+}
+
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+button,
+.cta,
+select {
+  border: 1px solid transparent;
+  border-radius: 0.6rem;
+  padding: 0.65rem 1rem;
+}
+
+button,
+.cta {
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+}
+
+select {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.cta {
+  display: inline-block;
+  margin-top: 0.7rem;
+  text-decoration: none;
+}
+
+.hero-content {
+  max-width: 760px;
+  margin-top: 2.5rem;
+}
+
+.hero-content p {
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+main {
+  display: grid;
+  gap: 1.3rem;
+  padding: 1.5rem;
+}
+
+section {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.2rem;
+}
+
+.section-help {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+}
+
+.section-head h3 {
+  margin-right: auto;
+}
+
+.top-windows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.8rem;
+}
+
+.window {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 0.8rem;
+  padding: 0.85rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.window:hover,
+.window:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.window h4 {
+  margin: 0 0 0.3rem;
+}
+
+.window p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.timeline {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.timeline-item {
+  background: var(--card);
+  border-left: 4px solid var(--accent);
+  border-radius: 0.75rem;
+  padding: 0.8rem 0.9rem;
+}
+
+.timeline-item p,
+.timeline-item small {
+  color: var(--muted);
+}
+
+.bars {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.bar > div {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  width: var(--value);
+  padding: 0.4rem 0.5rem;
+  text-align: right;
+  background: linear-gradient(90deg, #219ef8, #82d4ff);
+  color: #001b2e;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.bar i::after {
+  content: var(--value);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.8rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  padding: 0.85rem;
+}
+
+.card p {
+  color: var(--muted);
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.62);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  z-index: 1000;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  width: min(680px, 95vw);
+  background: var(--bg-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  padding: 1rem 1.1rem;
+  position: relative;
+}
+
+.modal-content p {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  line-height: 1;
+  padding: 0;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 1rem 1rem 1.6rem;
+}
+
+@media (max-width: 640px) {
+  .hero,
+  main {
+    padding: 1rem;
+  }
+
+  .bar {
+    grid-template-columns: 1fr;
+  }
+}
